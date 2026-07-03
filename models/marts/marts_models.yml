@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: fct_trips
+    description: "Enterprise incremental fact table containing consolidated ride-sharing trips information."
+    columns:
+      - name: trip_id
+        description: "Unique primary key identifier for each individual ride-share trip."
+      - name: total_amount_charged
+        description: "Derived operational metric representing the total cost paid by the customer (Fare + Tip + Toll)."
+
+exposures:
+  - name: executive_rideshare_dashboard
+    type: dashboard
+    maturity: high
+    url: https://powerbi.microsoft.com/groups/rideshare-execs
+    description: "The primary executive-facing dashboard monitoring daily active rideshare operations, driver performance, and gross revenue metrics."
+    owner:
+      name: "Rajat Kshirsagar"
+      email: "data-engineering@saint-gobain.com"
+    depends_on:
+      - ref('fct_trips')

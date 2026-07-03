@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: rideshare_raw
+    database: DBT_SNOW
+    schema: PUBLIC
+    tables:
+      - name: raw_trips
+      - name: raw_trip_events
+      - name: raw_customers
+      - name: raw_drivers
+      - name: raw_payments
+      - name: raw_vehicles
+      - name: raw_locations
+      - name: raw_promotions
